@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052414-1B06-he-tubbenhauer-4-2-tensor-power-null-summand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be an algebraically closed field of arbitrary characteristic, let $S$ be a nonempty finite semigroup without a two-sided identity, and let $V$ be a finite-dimensional $k$-linear representation of $S$. Assume every element of $S$ acts on $V$ by a noninvertible linear map. Give each $V^{\\otimes n}$ the diagonal action, and let $Z$ be the one-dimensional representation on which every element of $S$ acts by zero.\n\nShow that $Z$ is a direct summand of $V^{\\otimes m}$ as an $S$-representation for some integer $m\\ge 1$. For each integer $n\\ge 0$, let $b(n)$ count the indecomposable summands in a direct-sum decomposition of $V^{\\otimes n}$, with multiplicity. Show that such counts exist for all $n$ and that every sequence of such counts satisfies\n$$\\lim_{n\\to\\infty}\\frac{b(n)}{(\\dim_k V)^n}=1.$$",
+          "title": "He–Tubbenhauer Conjecture 4.2 on null summands in tensor powers",
+          "value": "The conjecture connects the appearance of a one-dimensional zero-action direct summand with the leading asymptotic of the number of indecomposable summands, giving the tensor dimension $(\\dim_k V)^n$ as the asymptotic equivalent."
+        },
+        "zh": {
+          "statement": "设 $k$ 是任意特征的代数闭域，$S$ 是无双侧单位元的非空有限半群，$V$ 是 $S$ 的有限维 $k$-线性表示。假设 $S$ 的每个元素都在 $V$ 上作用为不可逆的线性映射。令 $V^{\\otimes n}$ 带对角作用，并令 $Z$ 为 $S$ 的每个元素都作用为零的一维表示。\n\n证明存在整数 $m\\ge 1$，使得 $Z$ 是 $V^{\\otimes m}$ 作为 $S$-表示的直和项。对每个整数 $n\\ge 0$，令 $b(n)$ 为 $V^{\\otimes n}$ 的一个直和分解中不可分解直和项的个数，按重数计。证明对所有 $n$ 都存在这样的计数，并且每个这样的计数序列均满足\n$$\\lim_{n\\to\\infty}\\frac{b(n)}{(\\dim_k V)^n}=1.$$",
+          "title": "He 与 Tubbenhauer 关于半群模张量幂零作用直和项的猜想 4.2",
+          "value": "该猜想把一维零作用直和项的出现与不可分解直和项个数的首项渐近联系起来，给出张量幂维数 $(\\dim_k V)^n$ 作为渐近等价量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David He",
+          "Daniel Tubbenhauer"
+        ],
+        "locator": "§4, Conjecture 4.2, printed p. 17 (PDF p. 17).",
+        "path": "README.md",
+        "prior_credit": "David He and Daniel Tubbenhauer posed Conjecture 4.2 in arXiv:2508.04054v1. The TrureTuring team formalized a proof of both clauses in D5.S3.HomologicalAlgebra.TensorNullSummand.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "3457b83b52a39f2547c8e154539021ae0a842cd6",
+        "sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca"
+      },
+      "state": "preparing",
+      "target_digest": "3a7cc278f1ba2a893641f546edadc03fd4cca0300c2db9082875799b3f6056c9"
+    }
+  }
 }
