@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be an algebraically closed field of arbitrary characteristic, let $S$ be a nonempty finite semigroup without a two-sided identity, and let $V$ be a finite-dimensional $k$-linear representation of $S$.",
+      "id": "representation-domain",
+      "lean_fragment": "  ∀ (k : Type u) (S : Type v) (V : Type w)\n    [Field k] [IsAlgClosed k] [Semigroup S] [Fintype S] [Nonempty S]\n    [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n    (ρ : S →ₙ* Module.End k V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty finite semigroup without a two-sided identity",
+      "id": "no-two-sided-identity",
+      "lean_fragment": "    (¬ ∃ e : S, ∀ s : S, e * s = s ∧ s * e = s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume every element of $S$ acts on $V$ by a noninvertible linear map.",
+      "id": "singular-action",
+      "lean_fragment": "    (∀ s : S, ¬ IsUnit (ρ s)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The action is a multiplicative map $\\rho\\colon S\\to\\operatorname{End}_k(V)$, and the action on $V^{\\otimes n}$ sends $s$ to $\\rho(s)^{\\otimes n}$.",
+      "id": "diagonal-tensor-action",
+      "lean_fragment": "def HeTubbenhauer42.tensorAction (ρ : S →ₙ* Module.End k W) (n : ℕ) :\n    S → Module.End k (TensorPower k n W) :=\n  fun s => PiTensorProduct.map (fun _ : Fin n => ρ s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $Z$ be the one-dimensional representation on which every element of $S$ acts by zero.",
+      "id": "null-representation-and-splitting",
+      "lean_fragment": "def HeTubbenhauer42.HasNullSummand (a : S → Module.End k W) : Prop :=\n  ∃ L U : Submodule k W,\n    Module.finrank k L = 1 ∧ IsCompl L U ∧\n      (∀ s : S, ∀ x : W, x ∈ L → a s x = 0) ∧\n      (∀ s : S, U ∈ (a s).invtSubmodule)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $Z$ is a direct summand of $V^{\\otimes m}$ as an $S$-representation for some integer $m\\ge 1$.",
+      "id": "positive-power-null-summand",
+      "lean_fragment": "      (∃ m : ℕ, 1 ≤ m ∧ HeTubbenhauer42.HasNullSummand (HeTubbenhauer42.tensorAction ρ m)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $b(n)$ count the indecomposable summands in a direct-sum decomposition of $V^{\\otimes n}$, with multiplicity.",
+      "id": "indecomposable-count-definition",
+      "lean_fragment": "def HeTubbenhauer42.IsIndecomposableSummand (a : S → Module.End k W) (P : Submodule k W) : Prop :=\n  P ≠ ⊥ ∧ (∀ s : S, P ∈ (a s).invtSubmodule) ∧\n    ∀ Q R : Submodule k W, Q ≤ P → R ≤ P →\n      (∀ s : S, Q ∈ (a s).invtSubmodule) →\n      (∀ s : S, R ∈ (a s).invtSubmodule) →\n      Disjoint Q R → Q ⊔ R = P → Q = ⊥ ∨ R = ⊥\n\nvariable {k : Type u} {S : Type v} {W : Type w}\n  [Field k] [AddCommGroup W] [Module k W] in\ndef HeTubbenhauer42.IsSummandCount (a : S → Module.End k W) (b : ℕ) : Prop :=\n  ∃ P : Fin b → Submodule k W,\n    DirectSum.IsInternal P ∧ ∀ i : Fin b, HeTubbenhauer42.IsIndecomposableSummand a (P i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such counts exist for all $n$",
+      "id": "count-sequence-exists",
+      "lean_fragment": "      (∃ b : ℕ → ℕ, ∀ n : ℕ, HeTubbenhauer42.IsSummandCount (HeTubbenhauer42.tensorAction ρ n) (b n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every sequence of such counts satisfies\n$$\\lim_{n\\to\\infty}\\frac{b(n)}{(\\dim_k V)^n}=1.$$",
+      "id": "universal-asymptotic",
+      "lean_fragment": "      ∀ b : ℕ → ℕ, (∀ n : ℕ, HeTubbenhauer42.IsSummandCount (HeTubbenhauer42.tensorAction ρ n) (b n)) →\n        Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (Module.finrank k V : ℝ) ^ n)\n          Filter.atTop (nhds 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3457b83b52a39f2547c8e154539021ae0a842cd6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies the diagonal action, an invariant complement for the zero-action line, internal indecomposable decompositions with multiplicities, and the limit of the normalized count for every admissible count sequence.",
+      "credit": "David He and Daniel Tubbenhauer posed Conjecture 4.2 in arXiv:2508.04054v1, Section 4, page 17. The TrureTuring team formalized a proof in D5.S3.HomologicalAlgebra.TensorNullSummand.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Tensor powers of finite semigroup representations give two growth statistics. The conjecture concerns the actual indecomposable direct summands and links their leading growth to the occurrence of the one-dimensional null representation.",
+      "statement": "Let $k$ be an algebraically closed field of arbitrary characteristic, let $S$ be a nonempty finite semigroup without a two-sided identity, and let $V$ be a finite-dimensional $k$-linear representation of $S$. Assume every element of $S$ acts on $V$ by a noninvertible linear map. Give each $V^{\\otimes n}$ the diagonal action, and let $Z$ be the one-dimensional representation on which every element of $S$ acts by zero.\n\nShow that $Z$ is a direct summand of $V^{\\otimes m}$ as an $S$-representation for some integer $m\\ge 1$. For each integer $n\\ge 0$, let $b(n)$ count the indecomposable summands in a direct-sum decomposition of $V^{\\otimes n}$, with multiplicity. Show that such counts exist for all $n$ and that every sequence of such counts satisfies\n$$\\lim_{n\\to\\infty}\\frac{b(n)}{(\\dim_k V)^n}=1.$$",
+      "title": "He–Tubbenhauer Conjecture 4.2 on null summands in tensor powers"
+    },
+    "zh": {
+      "contribution": "冻结目标明确张量幂的对角作用及零作用直线的不变补空间，用内部不可分解直和分解实现按重数计数，并要求计数序列存在且每个这样的序列都满足归一化极限。",
+      "credit": "David He 和 Daniel Tubbenhauer 在 arXiv:2508.04054v1 第 4 节第 17 页提出猜想 4.2。TrureTuring 团队在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 D5.S3.HomologicalAlgebra.TensorNullSummand.result 中给出形式化证明。",
+      "motivation": "有限半群表示的张量幂有合成长度和不可分解直和项数两种统计量。猜想关注实际的直和分解，并把一维零作用表示的出现与直和项数的首项渐近联系起来。",
+      "statement": "设 $k$ 是任意特征的代数闭域，$S$ 是无双侧单位元的非空有限半群，$V$ 是 $S$ 的有限维 $k$-线性表示。假设 $S$ 的每个元素都在 $V$ 上作用为不可逆的线性映射。令 $V^{\\otimes n}$ 带对角作用，并令 $Z$ 为 $S$ 的每个元素都作用为零的一维表示。\n\n证明存在整数 $m\\ge 1$，使得 $Z$ 是 $V^{\\otimes m}$ 作为 $S$-表示的直和项。对每个整数 $n\\ge 0$，令 $b(n)$ 为 $V^{\\otimes n}$ 的一个直和分解中不可分解直和项的个数，按重数计。证明对所有 $n$ 都存在这样的计数，并且每个这样的计数序列均满足\n$$\\lim_{n\\to\\infty}\\frac{b(n)}{(\\dim_k V)^n}=1.$$",
+      "title": "He 与 Tubbenhauer 关于半群模张量幂零作用直和项的猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052414-1B06-he-tubbenhauer-4-2-tensor-power-null-summand",
+  "review_scope": {
+    "boundary_cases": "The witness m is positive. At exponent zero the tensor unit carries the identity action and has count one. The zero space is excluded by the universal noninvertibility premise on a nonempty semigroup.",
+    "correspondence": {
+      "conclusion": "Some exponent m ≥ 1 admits the null summand. Counts exist at every natural exponent, and every sequence of valid counts divided by the corresponding tensor-power dimensions tends to one.",
+      "correspondence": "The universal instance and action binders and the two implications match the source domain. The three conjunction members express splitting, count existence and the source’s asymptotic consequence.",
+      "definitions": "The source null module is a line with zero action. A splitting is a line with an invariant complement. Count b(n) by the cardinality of an internal direct sum of nonzero indecomposable invariant subspaces, retaining multiplicity.",
+      "hypotheses": "The domain is a nonempty finite semigroup without two-sided identity and a finite-dimensional nonunital representation over an algebraically closed field of arbitrary characteristic. Every operator representing an element is singular.",
+      "reviewer": "site-review-RMyC17y0xk7yf80v3pOrUXOLFXTJKb1T_lVKPZZsz8c",
+      "scope": "The audit covers Conjecture 4.2 in arXiv:2508.04054v1. Proposition 4.1 concerns length and composition factors. Conjecture 3A.2 and equation (3A.1) address finite monoids with a unit-group action.",
+      "source_statement": "Page 17, Section 4, Conjecture 4.2 states that a positive tensor power of a singular finite semigroup module has a null direct summand and gives the leading asymptotic equivalent of the summand count. Section 1 defines that equivalent by a ratio limit."
+    },
+    "dependencies": "The frozen target uses Mathlib tensor powers, invariant submodules, internal direct sums, finite rank and filters. The separate proof candidate imports the fixed TrureTuring result for the positive direction.",
+    "domains": "The base field has unrestricted characteristic. The semigroup is finite and nonempty. The representation is finite-dimensional, the exponents and counts are natural numbers, and the quotient is real-valued.",
+    "nonvacuity": "The zero action of a two-element left-zero semigroup on a line satisfies the hypotheses. The second conjunct ensures that the universal convergence claim applies to a sequence of valid counts.",
+    "preparer": "site-publication-3457b83b52a39f2547c8e154539021ae0a842cd6",
+    "reviewer": "site-review-RMyC17y0xk7yf80v3pOrUXOLFXTJKb1T_lVKPZZsz8c",
+    "source_sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca",
+    "target_digest": "3a7cc278f1ba2a893641f546edadc03fd4cca0300c2db9082875799b3f6056c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David He",
+      "Daniel Tubbenhauer"
+    ],
+    "locator": "§4, Conjecture 4.2, printed p. 17 (PDF p. 17).",
+    "path": "README.md",
+    "prior_credit": "David He and Daniel Tubbenhauer posed Conjecture 4.2 in arXiv:2508.04054v1. The TrureTuring team formalized a proof of both clauses in D5.S3.HomologicalAlgebra.TensorNullSummand.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "3457b83b52a39f2547c8e154539021ae0a842cd6",
+    "sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca"
+  },
+  "source_digest": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca",
+  "sources": {
+    "README.md": {
+      "sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.IsAlgClosed.Basic\nimport Mathlib.LinearAlgebra.TensorPower.Basic\nimport Mathlib.LinearAlgebra.DirectSum.Finite\nimport Mathlib.LinearAlgebra.PiTensorProduct.Basis\nimport Mathlib.LinearAlgebra.PiTensorProduct.Finite\nimport Mathlib.Analysis.SpecificLimits.Basic\n\nuniverse u v w\n\nvariable {k : Type u} {S : Type v} {W : Type w}\n  [Field k] [AddCommGroup W] [Module k W] in\ndef HeTubbenhauer42.HasNullSummand (a : S → Module.End k W) : Prop :=\n  ∃ L U : Submodule k W,\n    Module.finrank k L = 1 ∧ IsCompl L U ∧\n      (∀ s : S, ∀ x : W, x ∈ L → a s x = 0) ∧\n      (∀ s : S, U ∈ (a s).invtSubmodule)\n\nvariable {k : Type u} {S : Type v} {W : Type w}\n  [Field k] [AddCommGroup W] [Module k W] in\ndef HeTubbenhauer42.IsIndecomposableSummand (a : S → Module.End k W) (P : Submodule k W) : Prop :=\n  P ≠ ⊥ ∧ (∀ s : S, P ∈ (a s).invtSubmodule) ∧\n    ∀ Q R : Submodule k W, Q ≤ P → R ≤ P →\n      (∀ s : S, Q ∈ (a s).invtSubmodule) →\n      (∀ s : S, R ∈ (a s).invtSubmodule) →\n      Disjoint Q R → Q ⊔ R = P → Q = ⊥ ∨ R = ⊥\n\nvariable {k : Type u} {S : Type v} {W : Type w}\n  [Field k] [AddCommGroup W] [Module k W] in\ndef HeTubbenhauer42.IsSummandCount (a : S → Module.End k W) (b : ℕ) : Prop :=\n  ∃ P : Fin b → Submodule k W,\n    DirectSum.IsInternal P ∧ ∀ i : Fin b, HeTubbenhauer42.IsIndecomposableSummand a (P i)\n\nvariable {k : Type u} {S : Type v} {W : Type w}\n  [Field k] [Semigroup S] [AddCommGroup W] [Module k W] in\ndef HeTubbenhauer42.tensorAction (ρ : S →ₙ* Module.End k W) (n : ℕ) :\n    S → Module.End k (TensorPower k n W) :=\n  fun s => PiTensorProduct.map (fun _ : Fin n => ρ s)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) (S : Type v) (V : Type w)\n    [Field k] [IsAlgClosed k] [Semigroup S] [Fintype S] [Nonempty S]\n    [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n    (ρ : S →ₙ* Module.End k V),\n    (¬ ∃ e : S, ∀ s : S, e * s = s ∧ s * e = s) →\n    (∀ s : S, ¬ IsUnit (ρ s)) →\n      (∃ m : ℕ, 1 ≤ m ∧ HeTubbenhauer42.HasNullSummand (HeTubbenhauer42.tensorAction ρ m)) ∧\n      (∃ b : ℕ → ℕ, ∀ n : ℕ, HeTubbenhauer42.IsSummandCount (HeTubbenhauer42.tensorAction ρ n) (b n)) ∧\n      ∀ b : ℕ → ℕ, (∀ n : ℕ, HeTubbenhauer42.IsSummandCount (HeTubbenhauer42.tensorAction ρ n) (b n)) →\n        Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (Module.finrank k V : ℝ) ^ n)\n          Filter.atTop (nhds 1)\n",
+    "state": "preparing",
+    "target_digest": "3a7cc278f1ba2a893641f546edadc03fd4cca0300c2db9082875799b3f6056c9"
+  },
+  "target_id": "proposition"
+}

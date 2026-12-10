@@ -24,6 +24,30 @@
           "value": "该猜想把一维零作用直和项的出现与不可分解直和项个数的首项渐近联系起来，给出张量幂维数 $(\\dim_k V)^n$ 作为渐近等价量。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness m is positive. At exponent zero the tensor unit carries the identity action and has count one. The zero space is excluded by the universal noninvertibility premise on a nonempty semigroup.",
+        "correspondence": {
+          "conclusion": "Some exponent m ≥ 1 admits the null summand. Counts exist at every natural exponent, and every sequence of valid counts divided by the corresponding tensor-power dimensions tends to one.",
+          "correspondence": "The universal instance and action binders and the two implications match the source domain. The three conjunction members express splitting, count existence and the source’s asymptotic consequence.",
+          "definitions": "The source null module is a line with zero action. A splitting is a line with an invariant complement. Count b(n) by the cardinality of an internal direct sum of nonzero indecomposable invariant subspaces, retaining multiplicity.",
+          "hypotheses": "The domain is a nonempty finite semigroup without two-sided identity and a finite-dimensional nonunital representation over an algebraically closed field of arbitrary characteristic. Every operator representing an element is singular.",
+          "reviewer": "site-review-RMyC17y0xk7yf80v3pOrUXOLFXTJKb1T_lVKPZZsz8c",
+          "scope": "The audit covers Conjecture 4.2 in arXiv:2508.04054v1. Proposition 4.1 concerns length and composition factors. Conjecture 3A.2 and equation (3A.1) address finite monoids with a unit-group action.",
+          "source_statement": "Page 17, Section 4, Conjecture 4.2 states that a positive tensor power of a singular finite semigroup module has a null direct summand and gives the leading asymptotic equivalent of the summand count. Section 1 defines that equivalent by a ratio limit."
+        },
+        "dependencies": "The frozen target uses Mathlib tensor powers, invariant submodules, internal direct sums, finite rank and filters. The separate proof candidate imports the fixed TrureTuring result for the positive direction.",
+        "domains": "The base field has unrestricted characteristic. The semigroup is finite and nonempty. The representation is finite-dimensional, the exponents and counts are natural numbers, and the quotient is real-valued.",
+        "evidence": {
+          "audit_sha256": "b06172d6f7fde00952058fe018264fa4a413f67154156f1210d51e9a64946da2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a14ccd2ca5e79da1c74fe60799cbc712300312b80dc9a49e47a88e9baf2afd2"
+        },
+        "nonvacuity": "The zero action of a two-element left-zero semigroup on a line satisfies the hypotheses. The second conjunct ensures that the universal convergence claim applies to a sequence of valid counts.",
+        "preparer": "site-publication-3457b83b52a39f2547c8e154539021ae0a842cd6",
+        "reviewer": "site-review-RMyC17y0xk7yf80v3pOrUXOLFXTJKb1T_lVKPZZsz8c",
+        "source_sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca",
+        "target_digest": "3a7cc278f1ba2a893641f546edadc03fd4cca0300c2db9082875799b3f6056c9"
+      },
       "source": {
         "authors": [
           "David He",
@@ -35,7 +59,7 @@
         "revision": "3457b83b52a39f2547c8e154539021ae0a842cd6",
         "sha256": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a7cc278f1ba2a893641f546edadc03fd4cca0300c2db9082875799b3f6056c9"
     }
   }
