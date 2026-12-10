@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source convention treats semigroups as nonempty. A zero-dimensional representation has an invertible endomorphism for every element and therefore fails the later singularity hypothesis.",
+      "clause": "representation-domain",
+      "conclusion": "Every representation in this domain satisfying both action hypotheses is subject to the positive-power existence, count existence and limit obligations.",
+      "definitions": "The map into Module.End uses multiplication by composition. The nonunital multiplicative map is the linear action obtained by restricting a kS-module to S.",
+      "dependencies": "The statement uses Mathlib fields, modules, finiteness and algebraic closure. The frozen target imports Mathlib for these objects.",
+      "hypotheses": "Field and IsAlgClosed implement algebraic closure for arbitrary characteristic. Fintype, Nonempty and FiniteDimensional express the finite semigroup and finite-dimensional representation.",
+      "nonvacuity": "A two-element left-zero semigroup acting by zero on a one-dimensional space gives an instance of the domain with both action hypotheses.",
+      "quantifiers": "The target universally quantifies over the field, semigroup, underlying vector space and multiplicative action before taking the two source hypotheses.",
+      "scope_and_credit": "Section 1 gives the field and dimension conventions. Section 4 applies them to finite nonunital semigroup modules in the conjecture of David He and Daniel Tubbenhauer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negated conjunction still permits semigroups with one-sided identities. Fintype and Nonempty fix the ambient finite nonempty domain.",
+      "clause": "no-two-sided-identity",
+      "conclusion": "The three conclusions are conditional on this identity exclusion together with singularity of the entire action.",
+      "definitions": "The equations e * s = s and s * e = s are the left and right identity conditions on the same element.",
+      "dependencies": "The check uses multiplication from the Semigroup instance and equality on S. It is independent of the tensor-power construction.",
+      "hypotheses": "The lack of a two-sided identity is a hypothesis on S. The separate noninvertibility hypothesis is a condition on its action on V.",
+      "nonvacuity": "A two-element left-zero semigroup has right identities and lacks a left identity, so it satisfies the frozen exclusion.",
+      "quantifiers": "The hypothesis negates the existence of a single e that satisfies both identity equations for every s in the given semigroup.",
+      "scope_and_credit": "The opening sentence of Section 4 specifies a finite semigroup without identity. The frozen implication preserves that scope of the authors’ Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise forces a positive dimension, because on the zero space the unique endomorphism is the identity and hence a unit.",
+      "clause": "singular-action",
+      "conclusion": "The target requests all three conclusions on the entire domain of singular actions meeting the finite semigroup hypotheses.",
+      "definitions": "A unit in Module.End k V is a linear endomorphism possessing a two-sided inverse under composition. Negated unit membership expresses noninvertibility.",
+      "dependencies": "The implication uses the endomorphism monoid and its unit predicate. The positive-dimension observation in the frozen assumptions follows from Nonempty S.",
+      "hypotheses": "That universal nonunit implication premise corresponds to the conjecture’s phrase on which no element acts invertibly.",
+      "nonvacuity": "The zero action on a one-dimensional vector space has a noninvertible operator for each element of a nonempty semigroup.",
+      "quantifiers": "The universal binder covers every s of the semigroup at the given action rho, including any semigroup zero or idempotent.",
+      "scope_and_credit": "The singularity condition is in the first line of He and Tubbenhauer’s Conjecture 4.2 and is retained for both of its conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty tensor product is the base field with identity action. The first conjunct requires a witness exponent of at least one.",
+      "clause": "diagonal-tensor-action",
+      "conclusion": "This action is the common input to the null summand predicate, the internal decomposition predicate and the summand count limit.",
+      "definitions": "TensorPower k n W is the tensor product of n copies of W. PiTensorProduct.map applies rho s componentwise on simple tensors.",
+      "dependencies": "The construction depends on Mathlib TensorPower, Fin and PiTensorProduct.map. All three clauses use the very same action definition.",
+      "hypotheses": "The underlying rho preserves semigroup multiplication. The tensor product map composes factorwise, giving the diagonal semigroup action.",
+      "nonvacuity": "Every natural exponent has a tensor-power action for each input representation, including the zeroth and first powers.",
+      "quantifiers": "For each natural exponent n and each s in S, the construction applies the same action of s to all factors indexed by Fin n.",
+      "scope_and_credit": "The notation V tensor-powered n times is used throughout the paper, and the frozen manuscript specifies its diagonal action for Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complement U may be the zero submodule if the ambient tensor power is one-dimensional. The line always has dimension exactly one.",
+      "clause": "null-representation-and-splitting",
+      "conclusion": "The action preserves both terms of the linear direct sum because it kills the line and stabilizes the complementary term. The resulting summand represents Z.",
+      "definitions": "Module.finrank k L = 1 specifies a line. The universal vanishing property equips L with the zero action. The second submodule is a complement by IsCompl.",
+      "dependencies": "The definition uses Mathlib finrank, complementary submodules and endomorphism-invariant submodules on the common ambient vector space.",
+      "hypotheses": "The definition is applied to the diagonal action on a finite-dimensional tensor power, so finrank identifies the dimension of the submodule.",
+      "nonvacuity": "The two-element left-zero semigroup acting by zero on a line admits that line and the zero complement as the witness pair.",
+      "quantifiers": "For a given operator family, the definition chooses two submodules and requires the zero-action and complement-invariance properties for every s.",
+      "scope_and_credit": "Section 4 calls Z the null representation with every element acting by zero and uses it as a simple composition factor. A simple finite-dimensional zero-action representation is one-dimensional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent constraint excludes the zeroth tensor power and the finrank constraint excludes a zero line.",
+      "clause": "positive-power-null-summand",
+      "conclusion": "The required L is isomorphic to Z as a representation because it is one-dimensional and has identically zero action. The witness U makes it split.",
+      "definitions": "HasNullSummand at Target lines 12–16 specifies finrank one for L, a complementary U, vanishing on L and stability of U under every action.",
+      "dependencies": "The clause uses the diagonal tensor action and Mathlib IsCompl. Vanishing on the line provides stability of the line under each operator.",
+      "hypotheses": "The line L is invariant because every action kills it. Together with invariance of its complement these conditions give a direct sum of S-representations.",
+      "nonvacuity": "With the one-dimensional zero action of a two-element left-zero semigroup, the entire first tensor power and the zero complement already provide a witness.",
+      "quantifiers": "For each admissible input, Lean requires some natural m with 1 ≤ m and some pair L and U of submodules in that tensor power.",
+      "scope_and_credit": "This is the first clause of He and Tubbenhauer’s Conjecture 4.2. Proposition 4.1 concerns composition factors and the growth of length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For finite-dimensional tensor powers, finite decompositions suffice because independent nonzero summands each consume positive dimension.",
+      "clause": "indecomposable-count-definition",
+      "conclusion": "The cardinality b counts each factor by its index and counts isomorphic factors at different indices with their full multiplicity.",
+      "definitions": "Each summand is nonzero and stable under every operator. Disjoint invariant submodules with join equal to that summand form a direct decomposition, so one must vanish.",
+      "dependencies": "The definition uses invariant submodules, disjointness and DirectSum.IsInternal from Mathlib. The tensor action enters through the common operator family a.",
+      "hypotheses": "DirectSum.IsInternal ensures the family decomposes the ambient space as an internal direct sum. Invariance makes that linear direct sum a representation direct sum.",
+      "nonvacuity": "The count predicate covers any internal indecomposable decomposition. The succeeding existence conjunct supplies such a decomposition count for every tensor power.",
+      "quantifiers": "The predicate chooses a family indexed by Fin b, requires indecomposability for every index, and checks all pairs of invariant submodules inside each summand.",
+      "scope_and_credit": "The count is the b(n) of Section 1, page 1, which counts indecomposable summands with multiplicity. Section 4 uses its asymptotic equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement includes n = 0, whose one-dimensional tensor unit has one indecomposable factor.",
+      "clause": "count-sequence-exists",
+      "conclusion": "The second conjunct asserts the existence of an entire sequence of actual counts and makes the universal limit clause substantive.",
+      "definitions": "The witness packages one admissible finite indecomposable decomposition count at each exponent, using the same definition as the limit premise.",
+      "dependencies": "This clause uses IsSummandCount and tensorAction. Ordinary finite-dimensional decomposition provides the existence implicit in the source count.",
+      "hypotheses": "Finite-dimensionality passes to the tensor powers. Successive proper decompositions of a finite-dimensional nonzero summand terminate by dimension.",
+      "nonvacuity": "An explicit existential requirement on b rules out satisfaction of the full target by an empty class of valid count sequences.",
+      "quantifiers": "Lean chooses a function b from natural numbers to natural numbers, then demands IsSummandCount at every natural exponent n.",
+      "scope_and_credit": "Existence makes explicit the count assumed in the introduction and the asymptotic assertion of Conjecture 4.2. It packages the same family of statistics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator stays positive at every exponent, and the inclusion of the tensor unit at exponent zero is compatible with the limit at infinity.",
+      "clause": "universal-asymptotic",
+      "conclusion": "Tendsto from atTop to nhds 1 expresses the quotient limit, the meaning of the asymptotic equivalent a(n) specified in the conjecture.",
+      "definitions": "The quotient is evaluated in the reals with numerator b n and denominator Module.finrank k V coerced to the reals and raised to the natural power n.",
+      "dependencies": "The definition of asymptotic equivalence is in Section 1. Lean uses finite rank for dimension, real division and the atTop and nhds filters.",
+      "hypotheses": "The count predicate selects internal invariant decompositions with indecomposable factors. Positive dimension follows from nonemptiness and singularity.",
+      "nonvacuity": "The immediately preceding existential conjunct gives a sequence to which this universal implication applies.",
+      "quantifiers": "The last conjunct ranges over every natural-valued sequence b and assumes its count predicate for every natural exponent before requiring the limit.",
+      "scope_and_credit": "This is the stated consequence in He and Tubbenhauer’s Conjecture 4.2. The independent monoid asymptotics in Section 3 have a different domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a14ccd2ca5e79da1c74fe60799cbc712300312b80dc9a49e47a88e9baf2afd2",
+  "repository": "lean4human/L4H-20261210-052414-1B06-he-tubbenhauer-4-2-tensor-power-null-summand",
+  "reviewer_operation": "site-review-RMyC17y0xk7yf80v3pOrUXOLFXTJKb1T_lVKPZZsz8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The domain in Sections 1 and 4, the definition of the count and ratio in Section 1, and both clauses of Conjecture 4.2 are anchored to exact strings in the frozen manuscript and Lean target. The null line and invariant complement witness the representation splitting. The existential count sequence makes the source’s implicit finite-dimensional decomposition count explicit, and the universal ratio assertion states exactly its leading asymptotic consequence. The positive exponent and the absence of a two-sided identity are retained.",
+  "source_digest": "a0939fbf31a1b26131f2ec101d5ec04ac1cefe1a7b72b77f83cde440580a52ca",
+  "target_id": "proposition"
+}
